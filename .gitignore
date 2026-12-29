@@ -1,0 +1,3 @@
+# Tenant data and reports describe real security gaps. Never commit them.
+*.snapshot.json
+report*.html
