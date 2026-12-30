@@ -63,6 +63,17 @@ The module sends only GET requests and `Policy.Read.All` cannot change anything.
 - **It does not look at sign-ins.** It shows what policies say, not what happened.
 - **Custom roles are not checked**, only Microsoft's recommended built-in roles.
 
+## Related tools
+
+This is a small learning project. For production tenants, start with one of these:
+
+- [Maester](https://maester.dev): an open source test framework that covers Conditional Access and much more of Microsoft 365.
+- [ScubaGear](https://github.com/cisagov/ScubaGear): CISA's tool for checking Microsoft 365 against its secure configuration baselines.
+- [Conditional Access Optimization Agent](https://learn.microsoft.com/entra/security-copilot/conditional-access-agent-optimization): Microsoft's AI agent, which finds gaps and suggests policies. It needs Entra ID P1 and Security Copilot compute units.
+- [ca-radar](https://github.com/tekdruid/ca-radar): a read-only Python tool that also produces an HTML report.
+
+This project is meant to be small enough to read in one sitting, usable without a tenant, and clear about why each gap matters.
+
 ## Development
 
 Tests run on Linux and Windows for every pull request. To run them yourself:
