@@ -181,6 +181,19 @@ Describe 'CA-05: Exclusions are safe' {
         (Get-TestCheck 'CA-05' (Get-TestPolicy -Users $users) -Emergency 'emergency').Findings[0].Summary | Should -Match 'guests'
     }
 
+    It 'flags guests who are excluded from a legacy sign-in block' {
+        $users = @{ includeUsers = @('All'); excludeGuestsOrExternalUsers = @{ guestOrExternalUserTypes = 'b2bCollaborationGuest' }; excludeGroups = @('emergency') }
+        $block = @{ operator = 'OR'; builtInControls = @('block') }
+
+        $legacy = Get-TestPolicy -Users $users -ClientTypes $legacyTypes -Grant $block
+        $finding = (Get-TestCheck 'CA-05' $legacy -Emergency 'emergency').Findings[0]
+        $finding.Severity | Should -Be 'Medium'
+        $finding.Summary | Should -Match 'legacy sign-in'
+
+        $other = Get-TestPolicy -Users $users -Conditions @{ authenticationFlows = @{ transferMethods = 'deviceCodeFlow' } } -Grant $block
+        (Get-TestCheck 'CA-05' $other -Emergency 'emergency').Passed | Should -BeTrue
+    }
+
     It 'flags an excluded admin role only when nothing stronger covers it' {
         $users = @{ includeUsers = @('All'); excludeRoles = @($globalAdmin); excludeGroups = @('emergency') }
         $weak = Get-TestPolicy -Users $users
