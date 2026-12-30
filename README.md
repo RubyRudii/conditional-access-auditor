@@ -2,6 +2,10 @@
 
 A read-only PowerShell module that checks Microsoft Entra Conditional Access policies for common gaps, scores them out of 100, and writes an HTML report.
 
+<img src="docs/sample-report.png" width="640" alt="Top of the report for the weak sample tenant. It scores 20 out of 100, and the first two checks, MFA for everyone and blocking legacy sign-in, each lose 20 points.">
+
+*The top of the report for the made-up weak tenant.*
+
 ## Try it without a tenant
 
 You need PowerShell 7.2 or later.
