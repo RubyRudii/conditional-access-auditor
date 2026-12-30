@@ -155,6 +155,11 @@ function Get-ExclusionFinding {
             ConvertTo-Finding -Severity Medium -Summary "'$($policy.Name)' does not require MFA from guests." -Fix 'Remove the guest exclusion, or add a separate MFA policy for guests.'
         }
 
+        $blocksLegacy = $policy.Blocks -and ($policy.ClientTypes -contains 'exchangeActiveSync' -or $policy.ClientTypes -contains 'other')
+        if ($policy.ExcludesGuests -and $blocksLegacy) {
+            ConvertTo-Finding -Severity Medium -Summary "'$($policy.Name)' lets guests use legacy sign-in." -Fix 'Remove the guest exclusion. Guests can use legacy sign-in to get around MFA too.'
+        }
+
         $others = @($policy.ExcludeAccounts | Where-Object { $_ -notin $EmergencyAccountId })
         if ($others.Count -gt 0) {
             $severity = if ($emergencyKnown) { 'Medium' } else { 'Low' }

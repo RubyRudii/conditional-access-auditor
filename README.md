@@ -29,7 +29,7 @@ Invoke-ConditionalAccessAudit ./samples/strong-tenant.json -EmergencyAccountId 1
 | CA-02 | Legacy sign-in is blocked | Exchange ActiveSync or IMAP left open |
 | CA-03 | Admins use phishing-resistant MFA | Privileged roles that can still sign in with a text message code |
 | CA-04 | Policies are switched on | Policies left off, or forgotten in report-only mode |
-| CA-05 | Exclusions are safe | Unexplained exclusions, or no emergency access account |
+| CA-05 | Exclusions are safe | Unexplained exclusions, guests left out of MFA or legacy blocking, or no emergency access account |
 
 CA-03 uses [Microsoft's minimum list of 14 roles](https://learn.microsoft.com/entra/identity/conditional-access/policy-admin-phish-resistant-mfa).
 
