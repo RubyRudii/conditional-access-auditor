@@ -10,6 +10,7 @@
         'Get-ConditionalAccessSnapshot'
         'Invoke-ConditionalAccessAudit'
         'Export-ConditionalAccessReport'
+        'Compare-ConditionalAccessAudit'
     )
     CmdletsToExport      = @()
     VariablesToExport    = @()
