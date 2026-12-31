@@ -230,6 +230,34 @@ Describe 'Invoke-ConditionalAccessAudit' {
     }
 }
 
+Describe 'Compare-ConditionalAccessAudit' {
+    BeforeAll {
+        $script:weak = Invoke-ConditionalAccessAudit (Join-Path $samples 'weak-tenant.json') -AsOf $asOf
+        $script:strong = Invoke-ConditionalAccessAudit (Join-Path $samples 'strong-tenant.json') -EmergencyAccountId '11111111-1111-4111-8111-111111111111' -AsOf $asOf
+    }
+
+    It 'reports every check that improved' {
+        $rows = @(Compare-ConditionalAccessAudit $weak $strong)
+        $rows.Id | Should -Be @('CA-01', 'CA-02', 'CA-03', 'CA-04', 'CA-05')
+        $rows.Before | Should -Be @(-20, -20, -20, -10, -10)
+        $rows.After | Should -Be @(0, 0, 0, 0, 0)
+        $rows.Result | Select-Object -Unique | Should -Be 'Better'
+    }
+
+    It 'reports checks that got worse' {
+        (Compare-ConditionalAccessAudit $strong $weak).Result | Select-Object -Unique | Should -Be 'Worse'
+    }
+
+    It 'reports checks that did not change' {
+        (Compare-ConditionalAccessAudit $weak $weak).Result | Select-Object -Unique | Should -Be 'Same'
+    }
+
+    It 'refuses audits with different checks' {
+        $partial = [pscustomobject]@{ Checks = @($weak.Checks | Where-Object Id -NE 'CA-05') }
+        { Compare-ConditionalAccessAudit $partial $weak } | Should -Throw '*no CA-05 check*'
+    }
+}
+
 Describe 'Export-ConditionalAccessReport' {
     It 'encodes policy names so they cannot inject HTML' {
         $snapshot = [pscustomobject]@{ policies = @(Get-TestPolicy -Name '<script>alert(1)</script>' -State 'disabled') }
