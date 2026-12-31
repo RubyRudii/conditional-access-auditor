@@ -41,6 +41,19 @@ CA-03 uses [Microsoft's minimum list of 14 roles](https://learn.microsoft.com/en
 
 Each check loses points for its worst finding only: Critical 40, High 20, Medium 10, Low 3, Info 0. The score helps you compare audits over time. It is not a measure of overall security.
 
+### Compare two audits
+
+See which checks got better or worse after a change:
+
+```powershell
+$before = Invoke-ConditionalAccessAudit ./samples/weak-tenant.json
+$after = Invoke-ConditionalAccessAudit ./samples/strong-tenant.json -EmergencyAccountId 11111111-1111-4111-8111-111111111111
+
+Compare-ConditionalAccessAudit $before $after | Format-Table
+```
+
+`Before` and `After` show the points each check lost.
+
 ## Audit a real tenant
 
 **Get permission first if the tenant is not yours.** An audit reveals exactly where a tenant is weak.
